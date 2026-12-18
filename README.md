@@ -46,17 +46,18 @@ Build the knowledge base. The source files are not shipped with the repo, so put
 
 ```bash
 python updatekb.py            # recreates the Circular and Article collections from scratch
-python main.py                # answers the question set in main.py, writes output/output.txt
+python main.py "Is GST payable on export of services?"   # prints the answer, also saved to output/output.txt
 ```
 
-To ask something else, edit `question` in `main.py`. To try another model, change `MODEL_NAME` there; any
-chat-template model that `transformers` can load with `device_map="auto"` should work.
+Pass `--model <hugging-face-name>` to try another model; any chat-template model that `transformers` can load
+with `device_map="auto"` should work. `--output <path>` changes where the answer is saved, and
+`python main.py --help` lists every option.
 
 ## Project layout
 
 | Path | Purpose |
 |---|---|
-| `main.py` | Entry point: load the model, ask one question, save the answer |
+| `main.py` | Command-line entry point: load the model, answer one question, save the answer |
 | `updatekb.py` | Rebuild the Weaviate collections from the JSON files in `input/` |
 | `taxtalk/ask.py` | Retrieval, context building and the prompt |
 | `taxtalk/model.py` | Tokenizer and model loading |
